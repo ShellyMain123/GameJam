@@ -22,6 +22,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="GameJam"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/KritaWizard/plugin.cfg")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
