@@ -9,7 +9,6 @@ func _ready() -> void:
 	timer.start()
 
 func _on_timer_timeout() -> void:
-	print("timeout")
 	if state==1:
 		animated_sprite.play("error")
 		state=-1
