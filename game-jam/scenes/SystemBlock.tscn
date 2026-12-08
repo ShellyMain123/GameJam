@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bn4bkttvbpbmx"]
 
-[ext_resource type="Texture2D" uid="uid://3rpku8d1rtm3" path="res://assets/Sprites/sprite_sheet.png" id="1_e8nuq"]
+[ext_resource type="Texture2D" uid="uid://3rpku8d1rtm3" path="res://assets/Sprites/SystemBlock.png" id="1_e8nuq"]
 [ext_resource type="Script" uid="uid://v6mgfxcay8vc" path="res://scripts/system_block.gd" id="1_v1j58"]
+[ext_resource type="Texture2D" uid="uid://c7hblfosveyqu" path="res://assets/Sprites/rstbtn.png" id="3_hc5dn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v1j58"]
 atlas = ExtResource("1_e8nuq")
@@ -112,11 +113,36 @@ animations = [{
 "speed": 3.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxk1x"]
+atlas = ExtResource("3_hc5dn")
+region = Rect2(2480, 0, 2480, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83t0b"]
+atlas = ExtResource("3_hc5dn")
+region = Rect2(0, 0, 2480, 2480)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fdxra"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxk1x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83t0b")
+}],
+"loop": 0,
+"name": &"click",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxvn"]
+size = Vector2(76.551735, 15.862074)
+
 [node name="SystemBlock" type="Node2D" unique_id=2029524908]
 script = ExtResource("1_v1j58")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1915916696]
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.145, 0.145)
 sprite_frames = SubResource("SpriteFrames_sqxvn")
 animation = &"running"
 autoplay = "running"
@@ -124,4 +150,22 @@ autoplay = "running"
 [node name="Timer" type="Timer" parent="." unique_id=1031110860]
 wait_time = 4.0
 
+[node name="Reset" type="Area2D" parent="." unique_id=128525813]
+scale = Vector2(1.45, 1.45)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Reset" unique_id=714479213]
+position = Vector2(-62.758617, 58.62068)
+scale = Vector2(0.12, 0.12)
+sprite_frames = SubResource("SpriteFrames_fdxra")
+animation = &"click"
+frame = 1
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Reset" unique_id=1514239641]
+position = Vector2(-67.93104, 22.41379)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_sqxvn")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="input_event" from="Reset" to="." method="_on_reset_input_event"]
+[connection signal="animation_finished" from="Reset/AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
