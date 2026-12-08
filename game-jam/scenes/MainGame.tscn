@@ -1,37 +1,8 @@
 [gd_scene format=3 uid="uid://ssns6jllkng2"]
 
-[ext_resource type="Texture2D" uid="uid://c801l04rss3gi" path="res://assets/sprite_sheet.png" id="1_hat22"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xej52"]
-atlas = ExtResource("1_hat22")
-region = Rect2(0, 0, 2480, 2480)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p73vr"]
-atlas = ExtResource("1_hat22")
-region = Rect2(2480, 0, 2480, 2480)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_sqxvn"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xej52")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p73vr")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}]
+[ext_resource type="PackedScene" uid="uid://bn4bkttvbpbmx" path="res://scenes/SystemBlock.tscn" id="1_hat22"]
 
 [node name="MainGame" type="Node2D" unique_id=212939095]
 
-[node name="Machine" type="Area2D" parent="." unique_id=2028312808]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Machine" unique_id=1998351854]
-position = Vector2(571.99994, 261)
-scale = Vector2(0.085483916, 0.08629032)
-sprite_frames = SubResource("SpriteFrames_sqxvn")
-animation = &"idle"
-autoplay = "idle"
-frame_progress = 0.12107887
+[node name="SystemBlock" parent="." unique_id=2029524908 instance=ExtResource("1_hat22")]
+position = Vector2(589, 277)
