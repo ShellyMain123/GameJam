@@ -6,7 +6,7 @@ extends Node2D
 @onready var rstbtn: AnimatedSprite2D = $Reset/AnimatedSprite2D
 
 var passw = []
-var rebootPass = ["red","red","red","red"]
+var rebootPass = ["red","yellow","green","blue"]
 
 #@onready var redbtn: CollisionShape2D = $RedBtn/CollisionShape2D
 #@onready var grbtn: CollisionShape2D = $GrnBtn/CollisionShape2D
@@ -25,14 +25,6 @@ func _on_timer_timeout() -> void:
 		state=-1
 
 
-func _on_reset_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event.is_action_pressed("Interact") and state==-1:
-		rstbtn.play("click")
-		animated_sprite.play("reboot")
-		state=0;
-		timer.stop()
-
-
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if state==0:
 		state=1
@@ -47,6 +39,7 @@ func correctCode() -> void:
 func inputCode(color) -> void:
 	if passw.size()==4:
 		passw.clear()
+		print("Password reset.")
 	else:
 		passw.append(color)
 	if passw == rebootPass:
