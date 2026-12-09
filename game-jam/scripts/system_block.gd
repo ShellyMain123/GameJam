@@ -27,6 +27,5 @@ func _on_reset_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if state==0:
-		print("fixed")
 		state=1
 		animated_sprite.play("running")
