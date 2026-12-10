@@ -18,7 +18,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	temp=MainGame.clicks
 	if temp-temp2==20:
 		temp2=MainGame.clicks
@@ -31,11 +31,7 @@ func _process(delta: float) -> void:
 		tweenpoz.tween_property(smedapoz,"modulate:a",1,2.0)
 		tweenpoz.tween_property(smedapoz,"modulate:a",0,2.0)
 		tweenpoz.finished.connect(_on_tweenpoz_finished)
-		
-	
-		
-		
-	print(temp);
+
 func _on_tweenpoz_finished()->void:
 	usta.play("close")
 	ustaclosed=1
