@@ -10,7 +10,7 @@ var water = 100
 #@onready var origH = water_sprite.texture.get_height()
 
 func _physics_process(delta: float) -> void:
-	if (water >= 5):
+	if (water >= 30):
 		water -= delta * 5
 		var s = water / 100.0
 		water_sprite.scale.y = s
@@ -22,3 +22,8 @@ func waterDepleted() -> void:
 	print("No water")
 	state=0
 	animated_sprite.play("broken")
+	
+func waterFilled() -> void:
+	print("Filled water")
+	state=1
+	animated_sprite.play("idle")
