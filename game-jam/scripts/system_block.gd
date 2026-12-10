@@ -6,7 +6,7 @@ extends Node2D
 @onready var rstbtn: AnimatedSprite2D = $Reset/AnimatedSprite2D
 
 var passw = []
-var rebootPass = ["red","green","blue","yellow"]
+@export var rebootPass = ["red","green","blue","yellow"]
 
 
 @onready var redbtn: AnimatedSprite2D = $RedBtn/AnimatedSprite2D
@@ -15,7 +15,7 @@ var rebootPass = ["red","green","blue","yellow"]
 @onready var ylwbtn: AnimatedSprite2D = $YlwBtn/AnimatedSprite2D
 
 
-var state = 1
+@export var state:= 1
 
 func _ready() -> void:
 	timer.start()

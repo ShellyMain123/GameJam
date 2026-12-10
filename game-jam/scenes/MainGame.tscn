@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://ssns6jllkng2"]
 
 [ext_resource type="PackedScene" uid="uid://bn4bkttvbpbmx" path="res://scenes/SystemBlock.tscn" id="1_hat22"]
+[ext_resource type="PackedScene" uid="uid://b0sskl1wv32qe" path="res://scenes/CogMachine.tscn" id="2_xej52"]
 
 [node name="MainGame" type="Node2D" unique_id=212939095]
 
 [node name="SystemBlock" parent="." unique_id=2029524908 instance=ExtResource("1_hat22")]
-position = Vector2(589, 277)
+position = Vector2(582, 337)
+scale = Vector2(0.82, 0.82)
+
+[node name="CogMachine" parent="." unique_id=1738171139 instance=ExtResource("2_xej52")]
+position = Vector2(299, 338)
