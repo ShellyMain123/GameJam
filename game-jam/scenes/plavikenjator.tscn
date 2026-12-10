@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://svnj60agcgyv"]
+
+[ext_resource type="Texture2D" uid="uid://cnwseuvcrvmus" path="res://assets/Sprites/plavamasina.png" id="1_o6w13"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbcpc"]
+atlas = ExtResource("1_o6w13")
+region = Rect2(0, 0, 2496, 2496)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0f16a"]
+atlas = ExtResource("1_o6w13")
+region = Rect2(2496, 0, 2496, 2496)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsee1"]
+atlas = ExtResource("1_o6w13")
+region = Rect2(4992, 0, 2496, 2496)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6ygo"]
+atlas = ExtResource("1_o6w13")
+region = Rect2(0, 2496, 2496, 2496)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq3iy"]
+atlas = ExtResource("1_o6w13")
+region = Rect2(2496, 2496, 2496, 2496)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2obn5"]
+atlas = ExtResource("1_o6w13")
+region = Rect2(4992, 2496, 2496, 2496)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efaah"]
+atlas = ExtResource("1_o6w13")
+region = Rect2(0, 4992, 2496, 2496)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1xwd"]
+atlas = ExtResource("1_o6w13")
+region = Rect2(2496, 4992, 2496, 2496)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6uw3a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbcpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0f16a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsee1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6ygo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq3iy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2obn5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efaah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1xwd")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}]
+
+[node name="Plavikenjator" type="Node2D" unique_id=1676950166]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=550504311]
+sprite_frames = SubResource("SpriteFrames_6uw3a")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.14752336
