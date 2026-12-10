@@ -18,15 +18,12 @@ func _physics_process(delta: float) -> void:
 		waterDepleted()
 
 func waterDepleted() -> void:
-	print("No water")
 	state=0
 	animated_sprite.play("broken")
 	
 func waterFilled() -> void:
-	print("Filled water")
 	state=1
 	animated_sprite.play("idle")
-	bucket.equipped=0
 	water += 30
 	if water>=100:
 		water = 100
@@ -35,3 +32,4 @@ func waterFilled() -> void:
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Interact") and bucket.equipped == 1:
 		waterFilled()
+		bucket.bucketUsed()

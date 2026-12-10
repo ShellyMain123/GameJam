@@ -40,12 +40,10 @@ func correctCode() -> void:
 
 func inputCode(color) -> void:
 	passw.append(color)
-	print(passw)
 	if passw == rebootPass:
 		correctCode()
 	elif passw.size()>=4:
 		passw.clear()
-		print("Password reset.")
 
 
 
