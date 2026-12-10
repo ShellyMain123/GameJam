@@ -49,31 +49,31 @@ func inputCode(color) -> void:
 
 
 
-func _on_red_btn_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_red_btn_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Interact") and state==-1:
 		inputCode("red")
 		redbtn.play("click")
 
 
-func _on_grn_btn_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_grn_btn_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Interact") and state==-1:
 		inputCode("green")
 		grnbtn.play("click")
 		
 
-func _on_blu_btn_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_blu_btn_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Interact") and state==-1:
 		inputCode("blue")
 		blubtn.play("click")
 
 
-func _on_ylw_btn_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_ylw_btn_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Interact") and state==-1:
 		inputCode("yellow")
 		ylwbtn.play("click")
 
 
-func _on_reset_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_reset_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event.is_action_pressed("Interact") and state==-1:
 		rstbtn.play("click")
 		passw.clear()

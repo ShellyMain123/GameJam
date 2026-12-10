@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://ds2arnsux6fd1" path="res://assets/Sprites/CogMachine.png" id="1_nyjeg"]
 [ext_resource type="Script" uid="uid://c4oy5x5y1cwbf" path="res://scripts/cog_machine.gd" id="1_vosya"]
 [ext_resource type="Texture2D" uid="uid://gfkhjlv1h1b2" path="res://assets/Sprites/water.png" id="2_prt5b"]
+[ext_resource type="PackedScene" uid="uid://4jgsupjx5hkd" path="res://scenes/bucket.tscn" id="4_hnq88"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vosya"]
 atlas = ExtResource("1_nyjeg")
@@ -150,15 +151,29 @@ animations = [{
 "speed": 24.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxvn"]
+size = Vector2(264, 164)
+
 [node name="CogMachine" type="Node2D" unique_id=1738171139]
 script = ExtResource("1_vosya")
 
-[node name="Water" type="Sprite2D" parent="." unique_id=470338127]
+[node name="Area2D" type="Area2D" parent="." unique_id=163621527]
+
+[node name="Water" type="Sprite2D" parent="Area2D" unique_id=470338127]
 position = Vector2(81, 6.5)
 texture = ExtResource("2_prt5b")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2099967511]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=2099967511]
 sprite_frames = SubResource("SpriteFrames_sqxvn")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.86916643
+frame_progress = 0.8513548
+
+[node name="Bucket" parent="Area2D" unique_id=1216986925 instance=ExtResource("4_hnq88")]
+position = Vector2(254, 132)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2125183777]
+position = Vector2(1, -5)
+shape = SubResource("RectangleShape2D_sqxvn")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
