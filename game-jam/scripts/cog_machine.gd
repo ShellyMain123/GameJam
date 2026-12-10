@@ -2,12 +2,11 @@ extends Node2D
 
 @export var state:=1
 var water = 100
-
-@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var water_sprite: Sprite2D = $Water
+@onready var animated_sprite: AnimatedSprite2D = $Area2D/AnimatedSprite2D
+@onready var water_sprite: Sprite2D = $Area2D/Water
+@onready var bucket: Area2D = $Area2D/Bucket
 
 @onready var origY = water_sprite.position.y
-#@onready var origH = water_sprite.texture.get_height()
 
 func _physics_process(delta: float) -> void:
 	if (water >= 30):
@@ -27,3 +26,10 @@ func waterFilled() -> void:
 	print("Filled water")
 	state=1
 	animated_sprite.play("idle")
+	bucket.equipped=0
+	water = 100
+
+
+func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event.is_action_pressed("Interact") and bucket.equipped == 1:
+		waterFilled()
