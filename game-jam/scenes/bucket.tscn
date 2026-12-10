@@ -1,3 +1,15 @@
 [gd_scene format=3 uid="uid://4jgsupjx5hkd"]
 
+[ext_resource type="Script" uid="uid://pvsc22o20txa" path="res://scripts/bucket.gd" id="1_ojsi1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxvn"]
+
 [node name="Bucket" type="Area2D" unique_id=1216986925]
+script = ExtResource("1_ojsi1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=490113500]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1347813370]
+shape = SubResource("RectangleShape2D_sqxvn")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

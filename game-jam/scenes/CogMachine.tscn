@@ -161,4 +161,4 @@ texture = ExtResource("2_prt5b")
 sprite_frames = SubResource("SpriteFrames_sqxvn")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.11475968
+frame_progress = 0.86916643
