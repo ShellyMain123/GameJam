@@ -132,7 +132,7 @@ script = ExtResource("1_0f16a")
 sprite_frames = SubResource("SpriteFrames_6uw3a")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.6492469
+frame_progress = 0.5920613
 
 [node name="usta" type="AnimatedSprite2D" parent="masina" unique_id=1846509493]
 visible = false

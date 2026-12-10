@@ -7,6 +7,7 @@ extends Node2D
 var temp:=0;
 var ustaclosed=0;
 var temp2:=0;
+var temp3:=0;
 var tween:Tween;
 var tweenpoz:Tween;
 # Called when the node enters the scene tree for the first time.
@@ -22,20 +23,25 @@ func _process(delta: float) -> void:
 	temp=MainGame.clicks
 	if temp-temp2==20:
 		temp2=MainGame.clicks
+		temp3=1
 		usta.visible=1;
 		usta.play("open");
 		tween=create_tween()
 		tween.tween_property(smediefekt,"modulate:a",1,2.5)
 		tween.tween_property(smediefekt,"modulate:a",0,2.0)
-		tweenpoz=create_tween()
+		tweenpoz=create_tween()	
 		tweenpoz.tween_property(smedapoz,"modulate:a",1,2.0)
+		
+	if temp-temp2 == 5 and temp3==1:
+		temp3=0
+		tweenpoz=create_tween()	
 		tweenpoz.tween_property(smedapoz,"modulate:a",0,2.0)
 		tweenpoz.finished.connect(_on_tweenpoz_finished)
 		
 	
 		
 		
-	print(temp);
+	print(MainGame.clicks);
 func _on_tweenpoz_finished()->void:
 	usta.play("close")
 	ustaclosed=1
