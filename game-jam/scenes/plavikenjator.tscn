@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://svnj60agcgyv"]
 
+[ext_resource type="Script" uid="uid://c1jpu1gc8r2c6" path="res://scripts/plavikenjator.gd" id="1_0f16a"]
 [ext_resource type="Texture2D" uid="uid://cnwseuvcrvmus" path="res://assets/Sprites/plavamasina.png" id="1_o6w13"]
+[ext_resource type="Texture2D" uid="uid://cdmyh5vwau86d" path="res://assets/Sprites/ustaplavamasina.png" id="3_rsee1"]
+[ext_resource type="Texture2D" uid="uid://dwbojs64mwgm7" path="res://assets/Sprites/smediefekt.png" id="4_rsee1"]
+[ext_resource type="Texture2D" uid="uid://dcxgeag27yqxp" path="res://assets/Sprites/smedepozadina.png" id="5_o6ygo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vbcpc"]
 atlas = ExtResource("1_o6w13")
@@ -66,10 +70,85 @@ animations = [{
 "speed": 7.0
 }]
 
-[node name="Plavikenjator" type="Node2D" unique_id=1676950166]
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbgn8"]
+atlas = ExtResource("3_rsee1")
+region = Rect2(0, 2496, 2496, 2496)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=550504311]
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtmvx"]
+atlas = ExtResource("3_rsee1")
+region = Rect2(2496, 0, 2496, 2496)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rduqb"]
+atlas = ExtResource("3_rsee1")
+region = Rect2(0, 0, 2496, 2496)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2w4kd"]
+atlas = ExtResource("3_rsee1")
+region = Rect2(0, 0, 2496, 2496)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8dxl"]
+atlas = ExtResource("3_rsee1")
+region = Rect2(2496, 0, 2496, 2496)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hysq3"]
+atlas = ExtResource("3_rsee1")
+region = Rect2(0, 2496, 2496, 2496)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2gx3o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbgn8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtmvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rduqb")
+}],
+"loop": 0,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2w4kd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8dxl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hysq3")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 5.0
+}]
+
+[node name="Plavikenjator" type="Node2D" unique_id=1676950166]
+script = ExtResource("1_0f16a")
+
+[node name="masina" type="AnimatedSprite2D" parent="." unique_id=550504311]
 sprite_frames = SubResource("SpriteFrames_6uw3a")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.14752336
+frame_progress = 0.6492469
+
+[node name="usta" type="AnimatedSprite2D" parent="masina" unique_id=1846509493]
+visible = false
+sprite_frames = SubResource("SpriteFrames_2gx3o")
+animation = &"open"
+
+[node name="smediefekt" type="Sprite2D" parent="." unique_id=1831648929]
+position = Vector2(19, 466)
+scale = Vector2(3.2167966, 2.7304688)
+texture = ExtResource("4_rsee1")
+
+[node name="smedapoz" type="Sprite2D" parent="." unique_id=1112408621]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+position = Vector2(-5267.249, 19.000732)
+scale = Vector2(13.9761715, 8.798436)
+texture = ExtResource("5_o6ygo")
+
+[connection signal="animation_finished" from="masina/usta" to="." method="_on_usta_animation_finished"]

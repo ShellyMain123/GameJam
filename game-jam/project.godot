@@ -12,7 +12,11 @@ config_version=5
 
 config/name="GameJam"
 run/main_scene="uid://ssns6jllkng2"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+
+[autoload]
+
+MainGame="*uid://cdbn34bwdyl8y"
 
 [display]
 

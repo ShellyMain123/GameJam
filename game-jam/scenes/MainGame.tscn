@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://ssns6jllkng2"]
 
 [ext_resource type="PackedScene" uid="uid://bn4bkttvbpbmx" path="res://scenes/SystemBlock.tscn" id="1_hat22"]
+[ext_resource type="Script" uid="uid://cdbn34bwdyl8y" path="res://scripts/main_game.gd" id="1_p73vr"]
 [ext_resource type="PackedScene" uid="uid://b0sskl1wv32qe" path="res://scenes/CogMachine.tscn" id="2_xej52"]
 [ext_resource type="PackedScene" uid="uid://svnj60agcgyv" path="res://scenes/plavikenjator.tscn" id="3_p73vr"]
 
 [node name="MainGame" type="Node2D" unique_id=212939095]
+script = ExtResource("1_p73vr")
 
 [node name="SystemBlock" parent="." unique_id=2029524908 instance=ExtResource("1_hat22")]
 position = Vector2(582, 337)
@@ -14,5 +16,5 @@ scale = Vector2(0.82, 0.82)
 position = Vector2(299, 338)
 
 [node name="Plavikenjator" parent="." unique_id=1676950166 instance=ExtResource("3_p73vr")]
-position = Vector2(854, 323)
-scale = Vector2(0.11, 0.095)
+position = Vector2(837, 323.00003)
+scale = Vector2(0.1, 0.095)
