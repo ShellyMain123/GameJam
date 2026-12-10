@@ -27,7 +27,9 @@ func waterFilled() -> void:
 	state=1
 	animated_sprite.play("idle")
 	bucket.equipped=0
-	water = 100
+	water += 30
+	if water>=100:
+		water = 100
 
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
