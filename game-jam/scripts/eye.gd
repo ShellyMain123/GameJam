@@ -14,4 +14,4 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 
 
 func _on_area_entered(area: Area2D) -> void:
-	eyeScene.global_position = Vector2(randi_range(200,1000),randi_range(50,600))
+	eyeScene.global_position = Vector2(randi_range(50,1100),randi_range(50,600))
