@@ -24,6 +24,7 @@ func _on_timer_timeout() -> void:
 	if state==1:
 		animated_sprite.play("error")
 		state=-1
+		MainGame.aggro+=40*MainGame.aggroActive
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:

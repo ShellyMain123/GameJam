@@ -16,6 +16,7 @@ rebootPass = ["green", "green", "blue", "red"]
 
 [node name="CogMachine" parent="." unique_id=1738171139 instance=ExtResource("2_xej52")]
 position = Vector2(299, 338)
+state = null
 
 [node name="Plavikenjator" parent="." unique_id=1676950166 instance=ExtResource("3_p73vr")]
 position = Vector2(837, 323.00003)

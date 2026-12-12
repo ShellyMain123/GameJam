@@ -20,6 +20,7 @@ func _physics_process(delta: float) -> void:
 func waterDepleted() -> void:
 	state=0
 	animated_sprite.play("broken")
+	MainGame.aggro += 50*MainGame.aggroActive
 	
 func waterFilled() -> void:
 	state=1
