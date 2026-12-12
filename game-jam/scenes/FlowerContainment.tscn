@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://cwc3dryijocym"]
+
+[ext_resource type="Texture2D" uid="uid://nkai2tbfc81r" path="res://assets/Sprites/FlowerContainment.png" id="1_gaxfo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcyw5"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emss8"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wa6dn"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ew86"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2flv"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(2048, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rxwrr"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mre8f"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0phi4"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qgfe"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(1536, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iw4he"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(2048, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwg55"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(0, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ospfl"]
+atlas = ExtResource("1_gaxfo")
+region = Rect2(512, 1024, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sqxvn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dcyw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emss8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wa6dn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ew86")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2flv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rxwrr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mre8f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0phi4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qgfe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iw4he")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwg55")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ospfl")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 16.0
+}]
+
+[node name="FlowerContainment" type="Node2D" unique_id=139831799]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1145863732]
+sprite_frames = SubResource("SpriteFrames_sqxvn")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.68727094

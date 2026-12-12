@@ -31,7 +31,6 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		state=1
 		animated_sprite.play("running")
 		timer.wait_time = randf_range(2.0,6.0)
-		print(timer.wait_time)
 		timer.start()
 
 func correctCode() -> void:

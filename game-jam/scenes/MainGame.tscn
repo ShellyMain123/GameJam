@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cdbn34bwdyl8y" path="res://scripts/main_game.gd" id="1_p73vr"]
 [ext_resource type="PackedScene" uid="uid://b0sskl1wv32qe" path="res://scenes/CogMachine.tscn" id="2_xej52"]
 [ext_resource type="PackedScene" uid="uid://svnj60agcgyv" path="res://scenes/plavikenjator.tscn" id="3_p73vr"]
+[ext_resource type="PackedScene" uid="uid://cwc3dryijocym" path="res://scenes/FlowerContainment.tscn" id="5_x628s"]
 
 [node name="MainGame" type="Node2D" unique_id=212939095]
 script = ExtResource("1_p73vr")
@@ -19,3 +20,7 @@ position = Vector2(299, 338)
 [node name="Plavikenjator" parent="." unique_id=1676950166 instance=ExtResource("3_p73vr")]
 position = Vector2(837, 323.00003)
 scale = Vector2(0.1, 0.095)
+
+[node name="FlowerContainment" parent="." unique_id=139831799 instance=ExtResource("5_x628s")]
+position = Vector2(303, 187)
+scale = Vector2(0.525, 0.525)
