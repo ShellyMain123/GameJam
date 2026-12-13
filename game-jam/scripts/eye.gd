@@ -9,6 +9,7 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 	if event.is_action_pressed("Interact") and state==1:
 		eye.play("close")
 		MainGame.aggro -= 5
+		print(MainGame.aggro)
 		state=0
 
 
