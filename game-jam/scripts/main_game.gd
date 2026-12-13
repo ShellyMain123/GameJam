@@ -40,11 +40,9 @@ func _physics_process(_delta: float) -> void:
 	get_efficiency()
 	if sound_label and energy_label and efficiency_label:
 		if MainGame.systemWorking==true:
-			sound_label.text = str("Sound: ",MainGame.sound)
-			energy_label.text = str("Energy: ",MainGame.energy)
-			efficiency_label.text = str("Efficiency: ",MainGame.efficiency,"%")
-		else:
 			energy_label.text = str("Error!!!")
+		sound_label.text = str("Sound: ",MainGame.sound)
+		efficiency_label.text = str("Efficiency: ",MainGame.efficiency,"%")
 
 func get_efficiency()->void:
 	MainGame.efficiency = 100 - flower_containment.effDbf*flower_containment.efficiencyDebuff + ballon.puhanje
