@@ -29,6 +29,7 @@ func _process(_delta: float) -> void:
 		usta.play("open");
 		makingSound=true
 		MainGame.sound+=30
+		MainGame.aggro+=20*MainGame.aggroActive
 		tween=create_tween()
 		tween.tween_property(smediefekt,"modulate:a",1,2.5)
 		tween.tween_property(smediefekt,"modulate:a",0,2.0)

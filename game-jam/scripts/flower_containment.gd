@@ -65,6 +65,8 @@ func _on_flower_animation_finished() -> void:
 		flower.visible = false
 
 func spawnEyes(num) -> void:
+	if MainGame.aggro > 100:
+		MainGame.aggro = 100
 	makingSound = true
 	efficiencyDebuff = 1
 	flower_sounds.play()
