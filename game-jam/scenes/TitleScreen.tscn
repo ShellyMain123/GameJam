@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://etlgl5bxqu3o" path="res://assets/Sprites/StartBtn.png" id="2_8k5og"]
 [ext_resource type="Texture2D" uid="uid://qe0njienxs36" path="res://assets/Sprites/Exitbtn.png" id="3_4l16e"]
 [ext_resource type="Texture2D" uid="uid://detux7xmo3wmq" path="res://assets/Sprites/Loading.png" id="4_8k5og"]
+[ext_resource type="Texture2D" uid="uid://bjrr170bxaetj" path="res://assets/Sprites/poztitl.png" id="5_85feu"]
+[ext_resource type="Texture2D" uid="uid://q6vs7cjkpg3m" path="res://assets/Sprites/naslov.png" id="6_66w26"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxvn"]
 size = Vector2(195, 73)
@@ -82,6 +84,17 @@ autoplay = "default"
 frame_progress = 0.62943953
 
 [node name="Timer" type="Timer" parent="." unique_id=188702164]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1937809142]
+z_index = -1
+position = Vector2(583, 321.5)
+scale = Vector2(0.57128906, 0.31494144)
+texture = ExtResource("5_85feu")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=60226237]
+z_index = 3
+position = Vector2(567, 218)
+texture = ExtResource("6_66w26")
 
 [connection signal="input_event" from="PlayButton" to="." method="_on_play_button_input_event"]
 [connection signal="input_event" from="ExitButton" to="." method="_on_exit_button_input_event"]

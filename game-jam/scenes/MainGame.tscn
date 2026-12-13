@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b0sskl1wv32qe" path="res://scenes/CogMachine.tscn" id="2_xej52"]
 [ext_resource type="PackedScene" uid="uid://svnj60agcgyv" path="res://scenes/plavikenjator.tscn" id="3_p73vr"]
 [ext_resource type="PackedScene" uid="uid://cwc3dryijocym" path="res://scenes/FlowerContainment.tscn" id="5_x628s"]
+[ext_resource type="Texture2D" uid="uid://t4les8bap42v" path="res://assets/Sprites/pozigra.png" id="7_fpdtd"]
 
 [node name="MainGame" type="Node2D" unique_id=212939095]
 script = ExtResource("1_p73vr")
@@ -53,3 +54,9 @@ offset_right = 647.0
 offset_bottom = 635.0
 scale = Vector2(1.3, 1.3)
 text = "Efficiency: 6767"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=361611007]
+z_index = -1
+position = Vector2(588, 322.5)
+scale = Vector2(0.57714844, 0.31787103)
+texture = ExtResource("7_fpdtd")
