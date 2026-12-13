@@ -39,7 +39,8 @@ func _physics_process(_delta: float) -> void:
 		MainGame.clicks+=1;
 	get_efficiency()
 	if sound_label and energy_label and efficiency_label:
-		if MainGame.systemWorking==true:
+		energy_label.text = str("Energy: ",MainGame.energy)
+		if MainGame.systemWorking==false:
 			energy_label.text = str("Error!!!")
 		sound_label.text = str("Sound: ",MainGame.sound)
 		efficiency_label.text = str("Efficiency: ",MainGame.efficiency,"%")
