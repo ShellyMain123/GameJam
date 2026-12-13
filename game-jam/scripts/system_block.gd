@@ -1,6 +1,8 @@
 extends Node2D
 
 @onready var timer: Timer = $Timer
+@onready var error_sfxTimer: Timer = $ErrorSfxTimer
+@onready var error_sfx: AudioStreamPlayer2D = $ErrorSfx
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var rstbtn: AnimatedSprite2D = $Reset/AnimatedSprite2D
@@ -23,6 +25,7 @@ var loudness = 30
 
 func _ready() -> void:
 	timer.start()
+	rebootPass = ["red","green","blue","yellow"]
 
 func _on_timer_timeout() -> void:
 	if state==1:
@@ -32,6 +35,9 @@ func _on_timer_timeout() -> void:
 		MainGame.sound += loudness
 		makingSound = true
 		MainGame.systemWorking = false
+		effectivenessDebuff = 1
+		error_sfxTimer.start()
+		error_sfx.play()
 		timer.stop()
 
 
@@ -47,7 +53,9 @@ func correctCode() -> void:
 	state=0
 	passw.clear()
 	timer.stop()
+	error_sfxTimer.stop()
 	MainGame.systemWorking = true
+	effectivenessDebuff = 0
 	if makingSound==true:
 		MainGame.sound -= loudness
 		makingSound=false
@@ -89,3 +97,7 @@ func _on_reset_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) 
 	if event.is_action_pressed("Interact") and state==-1:
 		rstbtn.play("click")
 		passw.clear()
+
+
+func _on_error_sfx_timer_timeout() -> void:
+	error_sfx.play()

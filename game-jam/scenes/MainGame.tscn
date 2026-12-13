@@ -11,7 +11,7 @@
 script = ExtResource("1_p73vr")
 
 [node name="Ballon" parent="." unique_id=1510224016 instance=ExtResource("2_7fyak")]
-position = Vector2(574, 115)
+position = Vector2(720.99994, 111)
 scale = Vector2(0.175, 0.175)
 
 [node name="SystemBlock" parent="." unique_id=2029524908 instance=ExtResource("1_hat22")]
@@ -27,7 +27,7 @@ position = Vector2(837, 323.00003)
 scale = Vector2(0.1, 0.095)
 
 [node name="FlowerContainment" parent="." unique_id=139831799 instance=ExtResource("5_x628s")]
-position = Vector2(303, 187)
+position = Vector2(431, 186)
 scale = Vector2(0.525, 0.525)
 
 [node name="SoundLabel" type="Label" parent="." unique_id=27728401]

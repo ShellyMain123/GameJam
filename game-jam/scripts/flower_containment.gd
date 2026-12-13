@@ -6,6 +6,9 @@ var efficiencyDebuff := 0
 @export var effDbf = 30
 @export var loudness = 50
 
+@onready var glass_breaking: AudioStreamPlayer2D = $GlassBreaking
+@onready var flower_sounds: AudioStreamPlayer2D = $FlowerSounds
+
 @onready var machine: AnimatedSprite2D = $Machine
 @onready var anim_timer: Timer = $animTimer
 @onready var flower: AnimatedSprite2D = $Flower
@@ -35,15 +38,13 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_machine_animation_finished() -> void:
-	print(animState)
 	if animState==1:
 		eye_despawn.start()
 	elif animState==2:
+		glass_breaking.play()
 		flower.visible = true
 		flower.play("awaking")
-		print("played awaking")
 		animState=3
-		print(animState)
 
 
 
@@ -66,6 +67,7 @@ func _on_flower_animation_finished() -> void:
 func spawnEyes(num) -> void:
 	makingSound = true
 	efficiencyDebuff = 1
+	flower_sounds.play()
 	MainGame.sound += loudness
 	for n in num:
 		var eye = EYE.instantiate()
@@ -77,6 +79,13 @@ func spawnEyes(num) -> void:
 
 func _on_eye_despawn_timeout() -> void:
 	eye_despawn.stop()
+	flower_sounds.stop()
 	for n in eyes.get_children():
 		n.queue_free()
 	machine.play("idle")
+
+
+
+func _on_flower_sounds_finished() -> void:
+	if animState==4:
+		flower_sounds.play()

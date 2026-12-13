@@ -10,7 +10,6 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 		eye.play("close")
 		MainGame.aggro -= 5
 		state=0
-		print(MainGame.aggro)
 
 
 func _on_area_entered(_area: Area2D) -> void:

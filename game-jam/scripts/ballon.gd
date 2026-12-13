@@ -2,6 +2,8 @@ extends Node2D
 @onready var masina: AnimatedSprite2D = $Area2D/masina
 @onready var display: AnimatedSprite2D = $Area2D/masina/display
 @onready var gumb: AnimatedSprite2D = $Area2D/masina/gumb
+@onready var puhanje_zvuk: AudioStreamPlayer2D = $puhanjeZvuk
+@onready var zvukTimer: Timer = $zvukTimer
 
 var puhanje:=0.0:
 	set(value):
@@ -42,8 +44,14 @@ func _physics_process(delta: float) -> void:
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if(event.is_action_pressed("Interact")):
 		gumb.play("pressed")
-		puhanje+=10 # Replace with function body.
+		puhanje+=10
+		puhanje_zvuk.play()
+		zvukTimer.start() # Replace with function body.
 
 
 func _on_gumb_animation_finished() -> void:
 	gumb.play("notpressed")
+
+
+func _on_zvuk_timer_timeout() -> void:
+	puhanje_zvuk.stop()

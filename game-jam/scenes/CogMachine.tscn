@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://c4oy5x5y1cwbf" path="res://scripts/cog_machine.gd" id="1_vosya"]
 [ext_resource type="Texture2D" uid="uid://gfkhjlv1h1b2" path="res://assets/Sprites/water.png" id="2_prt5b"]
 [ext_resource type="PackedScene" uid="uid://4jgsupjx5hkd" path="res://scenes/bucket.tscn" id="4_hnq88"]
+[ext_resource type="AudioStream" uid="uid://oq65gty4n0de" path="res://assets/sfx/CogRunning.mp3" id="5_w827g"]
+[ext_resource type="AudioStream" uid="uid://dfu6uusylnowj" path="res://assets/sfx/CogBroken.mp3" id="6_us1wd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vosya"]
 atlas = ExtResource("1_nyjeg")
@@ -176,4 +178,12 @@ position = Vector2(254, 132)
 position = Vector2(1, -5)
 shape = SubResource("RectangleShape2D_sqxvn")
 
+[node name="CogRunning" type="AudioStreamPlayer2D" parent="." unique_id=1722224761]
+stream = ExtResource("5_w827g")
+
+[node name="CogBroken" type="AudioStreamPlayer2D" parent="." unique_id=1456285921]
+stream = ExtResource("6_us1wd")
+
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="finished" from="CogRunning" to="." method="_on_cog_running_finished"]
+[connection signal="finished" from="CogBroken" to="." method="_on_cog_broken_finished"]

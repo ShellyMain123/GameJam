@@ -46,4 +46,4 @@ func _physics_process(_delta: float) -> void:
 		efficiency_label.text = str("Efficiency: ",MainGame.efficiency,"%")
 
 func get_efficiency()->void:
-	MainGame.efficiency = 100 - flower_containment.effDbf*flower_containment.efficiencyDebuff + ballon.puhanje
+	MainGame.efficiency = 100 - flower_containment.effDbf*flower_containment.efficiencyDebuff + ballon.puhanje - system_block.effDbf*system_block.effectivenessDebuff

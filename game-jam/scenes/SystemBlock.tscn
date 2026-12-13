@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c61t7bsqj4vis" path="res://assets/Sprites/grnbtn.png" id="5_e5vh4"]
 [ext_resource type="Texture2D" uid="uid://bkvrba2l5d8ti" path="res://assets/Sprites/blubtn.png" id="6_247yq"]
 [ext_resource type="Texture2D" uid="uid://duqb2svh4h6e1" path="res://assets/Sprites/ylwbtn.png" id="7_luhre"]
+[ext_resource type="AudioStream" uid="uid://dxp1vn7bfv73t" path="res://assets/sfx/systemError.mp3" id="8_hrj01"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v1j58"]
 atlas = ExtResource("1_e8nuq")
@@ -272,7 +273,7 @@ size = Vector2(29, 25)
 
 [node name="SystemBlock" type="Node2D" unique_id=2029524908]
 script = ExtResource("1_v1j58")
-rebootPass = ["yellow", "yellow", "blue", "red"]
+rebootPass = ["red", "yellow", "blue", "green"]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1915916696]
 scale = Vector2(0.145, 0.145)
@@ -349,6 +350,11 @@ animation = &"click"
 position = Vector2(-77.5, -6.5)
 shape = SubResource("RectangleShape2D_014de")
 
+[node name="ErrorSfxTimer" type="Timer" parent="." unique_id=1552749393]
+
+[node name="ErrorSfx" type="AudioStreamPlayer2D" parent="." unique_id=3865412]
+stream = ExtResource("8_hrj01")
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="input_event" from="Reset" to="." method="_on_reset_input_event"]
@@ -356,3 +362,4 @@ shape = SubResource("RectangleShape2D_014de")
 [connection signal="input_event" from="GrnBtn" to="." method="_on_grn_btn_input_event"]
 [connection signal="input_event" from="BluBtn" to="." method="_on_blu_btn_input_event"]
 [connection signal="input_event" from="YlwBtn" to="." method="_on_ylw_btn_input_event"]
+[connection signal="timeout" from="ErrorSfxTimer" to="." method="_on_error_sfx_timer_timeout"]
