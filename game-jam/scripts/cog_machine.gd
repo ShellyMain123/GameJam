@@ -19,6 +19,7 @@ func _physics_process(delta: float) -> void:
 		var s = water / 100.0
 		water_sprite.scale.y = s
 		water_sprite.position.y = origY + (80*(1-s))/2.0
+		MainGame.energy += 2 * MainGame.efficiency
 	elif(state==1):
 		waterDepleted()
 

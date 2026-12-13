@@ -9,6 +9,7 @@ var passw = []
 @export var rebootPass = ["red","green","blue","yellow"]
 
 var makingSound := false
+var effectivenessDebuff := false
 var loudness = 30
 
 @onready var redbtn: AnimatedSprite2D = $RedBtn/AnimatedSprite2D
@@ -29,6 +30,7 @@ func _on_timer_timeout() -> void:
 		MainGame.aggro+=40*MainGame.aggroActive
 		MainGame.sound += loudness
 		makingSound = true
+		MainGame.systemWorking = false
 		timer.stop()
 
 
@@ -44,6 +46,7 @@ func correctCode() -> void:
 	state=0
 	passw.clear()
 	timer.stop()
+	MainGame.systemWorking = true
 	if makingSound==true:
 		MainGame.sound -= loudness
 		makingSound=false

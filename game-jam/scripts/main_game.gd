@@ -10,6 +10,7 @@ extends Node2D
 
 var sound_label:Label
 var energy_label:Label
+var efficiency_label:Label
 var is_autoload = false
 
 func _ready() -> void:
@@ -19,13 +20,19 @@ func _ready() -> void:
 		return
 	sound_label = $SoundLabel
 	energy_label = $EnergyLabel
+	efficiency_label = $EfficiencyLabel
 	
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Interact"):
 		MainGame.clicks+=1;
 		print(MainGame.sound)
 		print(MainGame.clicks)
-	if systemWorking==true:
-		if sound_label and energy_label:
+	if sound_label and energy_label and efficiency_label:
+		if MainGame.systemWorking==true:
 			sound_label.text = str("Sound: ",MainGame.sound)
 			energy_label.text = str("Energy: ",MainGame.energy)
+			efficiency_label.text = str("Efficiency: ",MainGame.efficiency,"%")
+		else:
+			sound_label.text = str("Error!!!")
+			energy_label.text = str("Error!!!")
+			efficiency_label.text = str("Error!!!")
