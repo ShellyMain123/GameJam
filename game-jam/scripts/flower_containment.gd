@@ -2,7 +2,7 @@ extends Node2D
 
 var animState = 0
 var makingSound := false
-var efficiencyDebuff := false
+var efficiencyDebuff := 0
 @export var effDbf = 30
 @export var loudness = 50
 
@@ -28,8 +28,7 @@ func _physics_process(_delta: float) -> void:
 		MainGame.aggroActive = 1
 		if makingSound==true:
 			makingSound=false
-			efficiencyDebuff = false
-			MainGame.efficiency += effDbf
+			efficiencyDebuff = 0
 			MainGame.sound -= loudness
 
 
@@ -66,9 +65,8 @@ func _on_flower_animation_finished() -> void:
 
 func spawnEyes(num) -> void:
 	makingSound = true
-	efficiencyDebuff = true
+	efficiencyDebuff = 1
 	MainGame.sound += loudness
-	MainGame.efficiency -= effDbf
 	for n in num:
 		var eye = EYE.instantiate()
 		eye.global_position = Vector2(randi_range(200,1000),randi_range(50,600))

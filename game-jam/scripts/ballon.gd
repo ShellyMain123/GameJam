@@ -3,19 +3,18 @@ extends Node2D
 @onready var display: AnimatedSprite2D = $Area2D/masina/display
 @onready var gumb: AnimatedSprite2D = $Area2D/masina/gumb
 
-
 var puhanje:=0.0:
 	set(value):
 		puhanje=clampf(value,0,100)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if(puhanje>=5):
+func _physics_process(delta: float) -> void:
+	if(puhanje>=0):
 		puhanje-=delta*10
 	if(puhanje<14):
 		masina.play("1")
@@ -38,16 +37,12 @@ func _process(delta: float) -> void:
 	else:
 		masina.play("7")
 		display.play("good")
-		
-
 
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if(event.is_action_pressed("Interact")):
-		print("pritisnuto")
 		gumb.play("pressed")
-		puhanje+=10
-		print(puhanje) # Replace with function body.
+		puhanje+=10 # Replace with function body.
 
 
 func _on_gumb_animation_finished() -> void:

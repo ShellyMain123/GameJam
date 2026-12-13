@@ -8,6 +8,12 @@ extends Node2D
 @export var energy:=0
 @export var systemWorking=true
 
+var ballon: Node2D
+var system_block: Node2D
+var cog_machine: Node2D
+var plavikenjator: Node2D
+var flower_containment: Node2D
+
 var sound_label:Label
 var energy_label:Label
 var efficiency_label:Label
@@ -22,17 +28,23 @@ func _ready() -> void:
 	energy_label = $EnergyLabel
 	efficiency_label = $EfficiencyLabel
 	
+	ballon = $Ballon
+	system_block=$SystemBlock
+	cog_machine=$CogMachine
+	plavikenjator = $Plavikenjator
+	flower_containment = $FlowerContainment
+	
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Interact"):
 		MainGame.clicks+=1;
-		print(MainGame.sound)
-		print(MainGame.clicks)
+	get_efficiency()
 	if sound_label and energy_label and efficiency_label:
 		if MainGame.systemWorking==true:
 			sound_label.text = str("Sound: ",MainGame.sound)
 			energy_label.text = str("Energy: ",MainGame.energy)
 			efficiency_label.text = str("Efficiency: ",MainGame.efficiency,"%")
 		else:
-			sound_label.text = str("Error!!!")
 			energy_label.text = str("Error!!!")
-			efficiency_label.text = str("Error!!!")
+
+func get_efficiency()->void:
+	MainGame.efficiency = 100 - flower_containment.effDbf*flower_containment.efficiencyDebuff + ballon.puhanje

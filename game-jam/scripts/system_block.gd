@@ -9,7 +9,8 @@ var passw = []
 @export var rebootPass = ["red","green","blue","yellow"]
 
 var makingSound := false
-var effectivenessDebuff := false
+var effectivenessDebuff := 0
+var effDbf = 10
 var loudness = 30
 
 @onready var redbtn: AnimatedSprite2D = $RedBtn/AnimatedSprite2D
