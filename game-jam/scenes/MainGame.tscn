@@ -2,12 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://bn4bkttvbpbmx" path="res://scenes/SystemBlock.tscn" id="1_hat22"]
 [ext_resource type="Script" uid="uid://cdbn34bwdyl8y" path="res://scripts/main_game.gd" id="1_p73vr"]
+[ext_resource type="PackedScene" uid="uid://s0tb6vioy5ne" path="res://scenes/ballon.tscn" id="2_7fyak"]
 [ext_resource type="PackedScene" uid="uid://b0sskl1wv32qe" path="res://scenes/CogMachine.tscn" id="2_xej52"]
 [ext_resource type="PackedScene" uid="uid://svnj60agcgyv" path="res://scenes/plavikenjator.tscn" id="3_p73vr"]
 [ext_resource type="PackedScene" uid="uid://cwc3dryijocym" path="res://scenes/FlowerContainment.tscn" id="5_x628s"]
 
 [node name="MainGame" type="Node2D" unique_id=212939095]
 script = ExtResource("1_p73vr")
+
+[node name="Ballon" parent="." unique_id=1510224016 instance=ExtResource("2_7fyak")]
+position = Vector2(574, 115)
+scale = Vector2(0.175, 0.175)
 
 [node name="SystemBlock" parent="." unique_id=2029524908 instance=ExtResource("1_hat22")]
 position = Vector2(582, 337)

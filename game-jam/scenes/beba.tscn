@@ -1,0 +1,403 @@
+[gd_scene format=3 uid="uid://c3sbqil66t4na"]
+
+[ext_resource type="Texture2D" uid="uid://blxmbgaw3ys3t" path="res://assets/Sprites/beba.png" id="1_2gtug"]
+[ext_resource type="Script" uid="uid://7hpl4uaiape6" path="res://scripts/beba.gd" id="1_3k01x"]
+[ext_resource type="Texture2D" uid="uid://1kvqjo371h3h" path="res://assets/Sprites/keyboard.png" id="3_jveo7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rispg"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(0, 0, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3k01x"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(1664, 0, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jveo7"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(3328, 0, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5p3mb"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(0, 1664, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_788ge"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(1664, 1664, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uq704"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(3328, 1664, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nd6q"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(0, 3328, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7pbc"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(1664, 3328, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2kk0x"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(3328, 3328, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxmn5"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(4992, 0, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apoji"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(4992, 1664, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyfyo"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(4992, 3328, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61xw0"]
+atlas = ExtResource("1_2gtug")
+region = Rect2(0, 4992, 1664, 1664)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b2bsr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rispg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3k01x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jveo7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5p3mb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_788ge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uq704")
+}],
+"loop": 1,
+"name": &"sleep",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0nd6q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7pbc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2kk0x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxmn5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apoji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kyfyo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61xw0")
+}],
+"loop": 1,
+"name": &"wake",
+"speed": 15.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f07ae"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(0, 3328, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27lk6"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(1664, 4992, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ly10w"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(1664, 0, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv0gq"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(3328, 3328, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ia4t"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(4992, 0, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jspo3"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(3328, 0, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bawuw"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(4992, 1664, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4m5qy"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(0, 1664, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gq5r7"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(1664, 1664, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cccj"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(4992, 3328, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5otlt"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(3328, 1664, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qr3am"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(0, 4992, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3elaj"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(1664, 3328, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1064"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(3328, 4992, 1664, 1664)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvl48"]
+atlas = ExtResource("3_jveo7")
+region = Rect2(0, 0, 1664, 1664)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u4hwr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f07ae")
+}],
+"loop": 1,
+"name": &"a",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_27lk6")
+}],
+"loop": 1,
+"name": &"ais",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ly10w")
+}],
+"loop": 1,
+"name": &"c",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv0gq")
+}],
+"loop": 1,
+"name": &"c2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ia4t")
+}],
+"loop": 0,
+"name": &"cis",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jspo3")
+}],
+"loop": 1,
+"name": &"d",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bawuw")
+}],
+"loop": 1,
+"name": &"dis",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4m5qy")
+}],
+"loop": 1,
+"name": &"e",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gq5r7")
+}],
+"loop": 1,
+"name": &"f",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cccj")
+}],
+"loop": 0,
+"name": &"fis",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5otlt")
+}],
+"loop": 1,
+"name": &"g",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qr3am")
+}],
+"loop": 1,
+"name": &"gis",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3elaj")
+}],
+"loop": 1,
+"name": &"h",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1064")
+}],
+"loop": 1,
+"name": &"his",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvl48")
+}],
+"loop": 1,
+"name": &"nokeys",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2gx3o"]
+size = Vector2(71, 214)
+
+[node name="Beba" type="Node2D" unique_id=1573382876]
+script = ExtResource("1_3k01x")
+
+[node name="masina" type="AnimatedSprite2D" parent="." unique_id=1899579122]
+sprite_frames = SubResource("SpriteFrames_b2bsr")
+animation = &"sleep"
+autoplay = "sleep"
+frame_progress = 0.39575425
+
+[node name="piano" type="AnimatedSprite2D" parent="masina" unique_id=648594491]
+position = Vector2(-8.249947, 54.00004)
+scale = Vector2(0.95703125, 0.8521635)
+sprite_frames = SubResource("SpriteFrames_u4hwr")
+animation = &"nokeys"
+autoplay = "nokeys"
+
+[node name="cis" type="Area2D" parent="masina/piano" unique_id=325290048]
+
+[node name="cis" type="CollisionShape2D" parent="masina/piano/cis" unique_id=1115711679]
+position = Vector2(-493.9756, 279.2891)
+scale = Vector2(1.044898, 1.1734837)
+shape = SubResource("RectangleShape2D_2gx3o")
+
+[node name="dis" type="Area2D" parent="masina/piano" unique_id=2045955296]
+
+[node name="dis" type="CollisionShape2D" parent="masina/piano/dis" unique_id=1438911519]
+position = Vector2(-338.2858, 278.1156)
+scale = Vector2(1.044898, 1.1734837)
+shape = SubResource("RectangleShape2D_2gx3o")
+
+[node name="c" type="Area2D" parent="masina/piano" unique_id=1861593347]
+
+[node name="c" type="CollisionPolygon2D" parent="masina/piano/c" unique_id=1367849098]
+scale = Vector2(1.0000001, 1)
+polygon = PackedVector2Array(-603.6899, 199.49219, -537.8613, 183.06342, -536.8164, 400.1579, -514.87354, 403.67838, -514.87354, 510.4654, -626.6776, 521.02673)
+
+[node name="fis" type="Area2D" parent="masina/piano" unique_id=1629550389]
+
+[node name="fis" type="CollisionShape2D" parent="masina/piano/fis" unique_id=579408128]
+position = Vector2(-26.383732, 271.0747)
+scale = Vector2(1.044898, 1.1734837)
+shape = SubResource("RectangleShape2D_2gx3o")
+
+[node name="gis" type="Area2D" parent="masina/piano" unique_id=1998400702]
+
+[node name="gis" type="CollisionShape2D" parent="masina/piano/gis" unique_id=359420323]
+position = Vector2(129.82852, 269.9012)
+scale = Vector2(1.044898, 1.1734837)
+shape = SubResource("RectangleShape2D_2gx3o")
+
+[node name="ais" type="Area2D" parent="masina/piano" unique_id=2027476061]
+
+[node name="ais" type="CollisionShape2D" parent="masina/piano/ais" unique_id=1613514294]
+position = Vector2(286.56323, 268.72772)
+scale = Vector2(1.044898, 1.1734837)
+shape = SubResource("RectangleShape2D_2gx3o")
+
+[node name="his" type="Area2D" parent="masina/piano" unique_id=1598047885]
+
+[node name="his" type="CollisionShape2D" parent="masina/piano/his" unique_id=529007237]
+position = Vector2(442.25305, 271.0747)
+scale = Vector2(1.044898, 1.1734837)
+shape = SubResource("RectangleShape2D_2gx3o")
+
+[node name="d" type="Area2D" parent="masina/piano" unique_id=1683267228]
+
+[node name="d" type="CollisionPolygon2D" parent="masina/piano/d" unique_id=1080006316]
+scale = Vector2(1.0000001, 1)
+polygon = PackedVector2Array(-453.22458, 166.63464, -380.0817, 152.55284, -380.0817, 407.19882, -356.04904, 407.19882, -355.00415, 506.94495, -477.25723, 509.29187, -476.21234, 410.71927, -446.95517, 409.54578)
+
+[node name="e" type="Area2D" parent="masina/piano" unique_id=1807312932]
+
+[node name="e" type="CollisionPolygon2D" parent="masina/piano/e" unique_id=1982055455]
+scale = Vector2(1.0000001, 1)
+polygon = PackedVector2Array(-294.40005, 151.37936, -201.40416, 147.8589, -197.22456, 506.94495, -317.38782, 505.77142, -319.47763, 407.19882, -294.40005, 404.85184)
+
+[node name="f" type="Area2D" parent="masina/piano" unique_id=719025787]
+
+[node name="f" type="CollisionPolygon2D" parent="masina/piano/f" unique_id=195774459]
+scale = Vector2(1.0000001, 1)
+polygon = PackedVector2Array(-164.83273, 151.37936, -69.747, 145.51193, -71.83679, 401.3314, -42.57965, 401.3314, -44.669445, 502.25098, -163.78783, 503.4245)
+
+[node name="g" type="Area2D" parent="masina/piano" unique_id=1542745861]
+
+[node name="g" type="CollisionPolygon2D" parent="masina/piano/g" unique_id=508431083]
+scale = Vector2(1.0000001, 1)
+polygon = PackedVector2Array(16.979538, 143.16498, 85.94281, 139.64452, 82.80811, 400.1579, 111.02036, 401.3314, 111.02036, 499.90405, -9.142915, 503.4245, -6.0082197, 401.3314, 19.069332, 398.98444)
+
+[node name="a" type="Area2D" parent="masina/piano" unique_id=613036443]
+
+[node name="a" type="CollisionPolygon2D" parent="masina/piano/a" unique_id=667593665]
+scale = Vector2(1.0000001, 1)
+polygon = PackedVector2Array(173.71423, 141.99149, 241.63261, 144.33846, 239.54282, 400.1579, 267.75507, 398.98444, 267.75507, 498.73053, 148.63669, 497.55707, 146.54689, 401.3314, 173.71423, 400.1579)
+
+[node name="h" type="Area2D" parent="masina/piano" unique_id=120591921]
+
+[node name="h" type="CollisionPolygon2D" parent="masina/piano/h" unique_id=725279532]
+scale = Vector2(1.0000001, 1)
+polygon = PackedVector2Array(328.35916, 152.55284, 405.6816, 153.72632, 401.502, 402.50488, 424.48978, 403.67838, 424.48978, 498.73053, 304.3265, 497.55707, 304.3265, 407.19882, 334.62854, 409.54578)
+
+[node name="c2" type="Area2D" parent="masina/piano" unique_id=1801324871]
+
+[node name="c2" type="CollisionPolygon2D" parent="masina/piano/c2" unique_id=1519041100]
+scale = Vector2(1.0000001, 1)
+polygon = PackedVector2Array(497.63263, 156.07329, 585.40405, 154.89981, 585.40405, 492.8631, 463.151, 503.4245, 462.1061, 410.71927, 494.49796, 407.19882)
+
+[connection signal="input_event" from="masina/piano/cis" to="." method="_on_cis_input_event"]

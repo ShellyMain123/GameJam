@@ -30,7 +30,7 @@ func _process(_delta: float) -> void:
 		tween.tween_property(smediefekt,"modulate:a",1,2.5)
 		tween.tween_property(smediefekt,"modulate:a",0,2.0)
 		tweenpoz=create_tween()	
-		tweenpoz.tween_property(smedapoz,"modulate:a",1,2.0)
+		tweenpoz.tween_property(smedapoz,"modulate:a",0.95,2.0)
 		
 	if temp-temp2 == 5 and temp3==1:
 		temp3=0
