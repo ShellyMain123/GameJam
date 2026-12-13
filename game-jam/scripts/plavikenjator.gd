@@ -4,6 +4,7 @@ extends Node2D
 @onready var smedapoz: Sprite2D = $smedapoz
 
 @onready var usta: AnimatedSprite2D = $masina/usta
+var makingSound = false
 var temp:=0;
 var ustaclosed=0;
 var temp2:=0;
@@ -26,6 +27,8 @@ func _process(_delta: float) -> void:
 		temp3=1
 		usta.visible=1;
 		usta.play("open");
+		makingSound=true
+		MainGame.sound+=30
 		tween=create_tween()
 		tween.tween_property(smediefekt,"modulate:a",1,2.5)
 		tween.tween_property(smediefekt,"modulate:a",0,2.0)
@@ -41,6 +44,9 @@ func _process(_delta: float) -> void:
 func _on_tweenpoz_finished()->void:
 	usta.play("close")
 	ustaclosed=1
+	if makingSound==true:
+		makingSound = false
+		MainGame.sound -= 30
 	
 
 

@@ -1,6 +1,9 @@
 extends Node2D
 
 var animState = 0
+var makingSound := false
+
+@export var loudness = 50
 
 @onready var machine: AnimatedSprite2D = $Machine
 @onready var anim_timer: Timer = $animTimer
@@ -22,6 +25,9 @@ func _physics_process(_delta: float) -> void:
 		flower.play("closing")
 		animState=0
 		MainGame.aggroActive = 1
+		if makingSound==true:
+			makingSound=false
+			MainGame.sound -= loudness
 
 
 
@@ -46,7 +52,6 @@ func _on_anim_timer_timeout() -> void:
 
 
 func _on_flower_animation_finished() -> void:
-	print(animState, "bum")
 	if animState==3:
 		flower.play("idle")
 		flower.scale = Vector2(1.6,1.6)
@@ -57,6 +62,8 @@ func _on_flower_animation_finished() -> void:
 		flower.visible = false
 
 func spawnEyes(num) -> void:
+	makingSound = true
+	MainGame.sound += loudness
 	for n in num:
 		var eye = EYE.instantiate()
 		eye.global_position = Vector2(randi_range(200,1000),randi_range(50,600))

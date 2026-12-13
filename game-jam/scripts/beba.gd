@@ -2,7 +2,7 @@ extends Node2D
 @onready var masina: AnimatedSprite2D = $masina
 @onready var piano: AnimatedSprite2D = $masina/piano
 
-var melody=["c","d","e","f","g"]
+@export var melody=["c","d","e","f","g"]
 var try=[]
 
 # Called when the node enters the scene tree for the first time.
@@ -11,7 +11,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if(MainGame.sound>50):
 		masina.play("wake")
 		try.clear()
@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 
 
 
-func _on_cis_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_cis_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if(event.is_action_pressed("Interact")):
 		piano.play("cis")
 		
@@ -30,5 +30,5 @@ func input(key) -> void:
 	try.append(key)
 	if(try.size()>=5):
 		if(try==melody):
-			try.clear()
-			
+			correct()
+		try.clear()

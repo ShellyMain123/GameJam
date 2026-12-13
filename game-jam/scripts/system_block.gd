@@ -8,6 +8,8 @@ extends Node2D
 var passw = []
 @export var rebootPass = ["red","green","blue","yellow"]
 
+var makingSound := false
+var loudness = 30
 
 @onready var redbtn: AnimatedSprite2D = $RedBtn/AnimatedSprite2D
 @onready var grnbtn: AnimatedSprite2D = $GrnBtn/AnimatedSprite2D
@@ -25,6 +27,9 @@ func _on_timer_timeout() -> void:
 		animated_sprite.play("error")
 		state=-1
 		MainGame.aggro+=40*MainGame.aggroActive
+		MainGame.sound += loudness
+		makingSound = true
+		timer.stop()
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
@@ -39,6 +44,9 @@ func correctCode() -> void:
 	state=0
 	passw.clear()
 	timer.stop()
+	if makingSound==true:
+		MainGame.sound -= loudness
+		makingSound=false
 
 func inputCode(color) -> void:
 	passw.append(color)

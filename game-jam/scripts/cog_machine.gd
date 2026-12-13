@@ -2,11 +2,16 @@ extends Node2D
 
 @export var state:=1
 var water = 100
+var makingSound := false
+var loudness = 30
 @onready var animated_sprite: AnimatedSprite2D = $Area2D/AnimatedSprite2D
 @onready var water_sprite: Sprite2D = $Area2D/Water
 @onready var bucket: Area2D = $Area2D/Bucket
 
 @onready var origY = water_sprite.position.y
+
+func _ready() -> void:
+	MainGame.sound += 10
 
 func _physics_process(delta: float) -> void:
 	if (water >= 30):
@@ -21,13 +26,18 @@ func waterDepleted() -> void:
 	state=0
 	animated_sprite.play("broken")
 	MainGame.aggro += 50*MainGame.aggroActive
-	
+	MainGame.sound += loudness
+	makingSound = true
+
 func waterFilled() -> void:
 	state=1
 	animated_sprite.play("idle")
 	water += 30
 	if water>=100:
 		water = 100
+	if makingSound==true:
+		MainGame.sound -= loudness
+		makingSound = false
 
 
 func _on_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
